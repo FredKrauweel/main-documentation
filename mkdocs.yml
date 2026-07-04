@@ -1,0 +1,20 @@
+site_name: Mijn Modelspoor Techniek
+theme:
+  name: material
+  palette:
+    primary: blue-grey
+    accent: light-green
+  features:
+    - navigation.tabs
+    - search.suggest
+
+nav:
+  - Home: index.md
+  - Wissels & Servo's:
+    - Servo Configuratie met DCC-EX: servo-configuratie.md
+  - Hulp bij Website:
+    - Hoe werkt MkDocs?: mkdocs-uitleg.md
+
+plugins:
+  - search
+  - mkdocs-video
