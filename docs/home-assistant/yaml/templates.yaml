@@ -1,0 +1,169 @@
+- light:
+    - name: "Keuken hanglamp - central switch"
+      unique_id: hanglamp_keuken_centraal
+
+      state: >
+        {{ is_state('light.newkaku_005ee400_3', 'on') }}
+
+      level: >
+        {{ state_attr('light.newkaku_005ee400_3', 'brightness') | int(0) }}
+
+      turn_on:
+        - action: light.turn_on
+          target:
+            entity_id: light.hanglamp_keuken_ics2000
+
+      turn_off:
+        - action: homeassistant.turn_off
+          target:
+            entity_id: light.hanglamp_keuken_ics2000
+
+      set_level:
+        - action: light.turn_on
+          target:
+            entity_id: light.hanglamp_keuken_ics2000
+          data:
+            brightness: "{{ brightness }}"
+
+    - name: "Buitenlampen (voordeur) - central switch"
+      unique_id: buitenlampen_voordeur_centraal
+
+      state: >
+        {{ is_state('light.newkaku_00d16b96_a', 'on') }}
+
+      turn_on:
+        - action: light.turn_on
+          target:
+            entity_id: light.buitenlampen_voordeur_ics2000
+
+      turn_off:
+        - action: light.turn_off
+          target:
+            entity_id: light.buitenlampen_voordeur_ics2000
+
+- cover:
+    - name: "Rolluik Werkkamer 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_werkkamer
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_1_werkkamer
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_1_werkkamer
+
+    - name: "Rolluik 1 Woonkamer 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_1_woonkamer
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_1_woonkamer
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_1_woonkamer
+
+    - name: "Rolluik 2 Slaapkamer 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_2_slaapkamer
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_2_slaapkamer
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_2_slaapkamer
+
+    - name: "Rolluik 2 Woonkamer 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_2_woonkamer
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_2_woonkamer
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_2_woonkamer
+
+    - name: "Rolluik 3 Slaapkamer 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_3_slaapkamer
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_3_slaapkamer
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_3_slaapkamer
+
+    - name: "Rolluik 3 Woonkamer 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_3_woonkamer
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_3_woonkamer
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_3_woonkamer
+
+    - name: "Rolluik 4 Slaapkamer 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_4_slaapkamer
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_4_slaapkamer
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_4_slaapkamer
+
+    - name: "Rolluik 4 Woonkamer 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_4_woonkamer
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_4_woonkamer
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_4_woonkamer
+
+    - name: "Rolluik Maikel 🔁"
+      device_class: shutter
+      unique_id: kaku_rolluik_maikel
+
+      open_cover:
+        action: light.turn_on
+        target:
+          entity_id: light.rolluik_maikel
+
+      close_cover:
+        action: light.turn_off
+        target:
+          entity_id: light.rolluik_maikel

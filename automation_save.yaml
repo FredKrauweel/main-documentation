@@ -1,0 +1,364 @@
+- id: '1785173712498'
+  alias: 'Radio Dashboard: Zenders Laden bij Opstarten'
+  description: Start automatisch het laadscript zodra Home Assistant volledig is opgestart
+  triggers:
+  - event: start
+    trigger: homeassistant
+  - event_type: service_registered
+    event_data:
+      domain: music_assistant
+    trigger: event
+  conditions: []
+  actions:
+  - delay: 00:00:05
+  - action: script.radio_dashboard_zenders_dynamisch_laden
+  mode: single
+  alias: 'TEST: Buitenlamp aan bij beweging voordeur'
+  description: TIJDELIJKE TESTCODE - Reageert direct overdag zonder voorwaarden.
+  triggers:
+  - entity_id: switch.camera_buiten_voordeur_bewegingsdetectie
+    to: 'on'
+    trigger: state
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.buitenlampen_voordeur
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 30
+  - action: light.turn_off
+    target:
+      entity_id: light.buitenlampen_voordeur
+  mode: restart
+  alias: Hanglamp keuken - RFLink AB status
+  description: ''
+  triggers:
+  - trigger: event
+    event_type: rflink_event
+    event_data:
+      id: newkaku_01651d56_b
+      command: 'on'
+    id: ab_on
+  - trigger: event
+    event_type: rflink_event
+    event_data:
+      id: newkaku_01651d56_b
+      command: 'off'
+    id: ab_off
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: ab_on
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+    - conditions:
+      - condition: trigger
+        id: ab_off
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+  mode: single
+  alias: Hanglamp keuken - RFLink wandschakelaar status
+  description: ''
+  triggers:
+  - trigger: event
+    event_type: rflink_event
+    event_data:
+      id: newkaku_005ee400_3
+      command: 'on'
+    id: wand_on
+  - trigger: event
+    event_type: rflink_event
+    event_data:
+      id: newkaku_005ee400_3
+      command: 'off'
+    id: wand_off
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: wand_on
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+    - conditions:
+      - condition: trigger
+        id: wand_off
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+  mode: single
+  alias: Keuken hanglamp - centrale status
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: light.newkaku_005ee400_3
+    to: 'on'
+    id: rflink_on
+  - trigger: state
+    entity_id: light.newkaku_005ee400_3
+    to: 'off'
+    id: rflink_off
+  - trigger: event
+    event_type: call_service
+    event_data:
+      domain: light
+      service: turn_on
+      service_data:
+        entity_id: light.hanglamp_keuken
+    id: ics2000_on
+  - trigger: event
+    event_type: call_service
+    event_data:
+      domain: light
+      service: turn_off
+      service_data:
+        entity_id: light.hanglamp_keuken
+    id: ics2000_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.id in [''rflink_on'', ''ics2000_on''] }}
+
+          '
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.id in [''rflink_off'', ''ics2000_off''] }}
+
+          '
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+  mode: restart
+
+  alias: Keuken hanglamp - status via RFLink
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - light.newkaku_01651d56_b
+  - trigger: state
+    entity_id:
+    - light.newkaku_005ee400_3
+  - trigger: state
+    entity_id:
+    - light.hanglamp_keuken
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: light.newkaku_01651d56_b
+        state: 'on'
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+    - conditions:
+      - condition: state
+        entity_id: light.newkaku_01651d56_b
+        state: 'off'
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+  mode: restart
+- id: '1785173712498'
+  alias: 'Radio Dashboard: Zenders Laden bij Opstarten'
+  description: Start automatisch het laadscript zodra Home Assistant volledig is opgestart
+  triggers:
+  - event: start
+    trigger: homeassistant
+  - event_type: service_registered
+    event_data:
+      domain: music_assistant
+    trigger: event
+  conditions: []
+  actions:
+  - delay: 00:00:05
+  - action: script.radio_dashboard_zenders_dynamisch_laden
+  mode: single
+- id: '1785504510492'
+  alias: 'TEST: Buitenlamp aan bij beweging voordeur'
+  description: TIJDELIJKE TESTCODE - Reageert direct overdag zonder voorwaarden.
+  triggers:
+  - entity_id: switch.camera_buiten_voordeur_bewegingsdetectie
+    to: 'on'
+    trigger: state
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.buitenlampen_voordeur
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 30
+  - action: light.turn_off
+    target:
+      entity_id: light.buitenlampen_voordeur
+  mode: restart
+- id: '1785950507967'
+  alias: Hanglamp keuken - RFLink AB status
+  description: ''
+  triggers:
+  - trigger: event
+    event_type: rflink_event
+    event_data:
+      id: newkaku_01651d56_b
+      command: 'on'
+    id: ab_on
+  - trigger: event
+    event_type: rflink_event
+    event_data:
+      id: newkaku_01651d56_b
+      command: 'off'
+    id: ab_off
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: ab_on
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+    - conditions:
+      - condition: trigger
+        id: ab_off
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+  mode: single
+- id: '1785950528676'
+  alias: Hanglamp keuken - RFLink wandschakelaar status
+  description: ''
+  triggers:
+  - trigger: event
+    event_type: rflink_event
+    event_data:
+      id: newkaku_005ee400_3
+      command: 'on'
+    id: wand_on
+  - trigger: event
+    event_type: rflink_event
+    event_data:
+      id: newkaku_005ee400_3
+      command: 'off'
+    id: wand_off
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: wand_on
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+    - conditions:
+      - condition: trigger
+        id: wand_off
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+  mode: single
+- id: keuken_hanglamp_status_via_rflink
+  alias: Keuken hanglamp - centrale status
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: light.newkaku_005ee400_3
+    to: 'on'
+    id: rflink_on
+  - trigger: state
+    entity_id: light.newkaku_005ee400_3
+    to: 'off'
+    id: rflink_off
+  - trigger: event
+    event_type: call_service
+    event_data:
+      domain: light
+      service: turn_on
+      service_data:
+        entity_id: light.hanglamp_keuken
+    id: ics2000_on
+  - trigger: event
+    event_type: call_service
+    event_data:
+      domain: light
+      service: turn_off
+      service_data:
+        entity_id: light.hanglamp_keuken
+    id: ics2000_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.id in [''rflink_on'', ''ics2000_on''] }}
+
+          '
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.id in [''rflink_off'', ''ics2000_off''] }}
+
+          '
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+  mode: restart
+- id: '1786208522096'
+  alias: Keuken hanglamp - status via RFLink
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - light.newkaku_01651d56_b
+  - trigger: state
+    entity_id:
+    - light.newkaku_005ee400_3
+  - trigger: state
+    entity_id:
+    - light.hanglamp_keuken
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: light.newkaku_01651d56_b
+        state: 'on'
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+    - conditions:
+      - condition: state
+        entity_id: light.newkaku_01651d56_b
+        state: 'off'
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hanglamp_keuken_rflink_status
+  mode: restart

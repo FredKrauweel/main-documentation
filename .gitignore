@@ -1,0 +1,11 @@
+# MkDocs gegenereerde websitebestanden
+site/
+
+# Virtuele Python omgeving
+.venv/
+venv/
+env/
+
+# Tijdelijke Python bestanden
+__pycache__/
+*.pyc

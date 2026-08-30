@@ -1,0 +1,85 @@
+- id: '1785173712498'
+  alias: 'Radio Dashboard: Zenders Laden bij Opstarten'
+  description: Start automatisch het laadscript zodra Home Assistant volledig is opgestart
+  triggers:
+  - event: start
+    trigger: homeassistant
+  - event_type: service_registered
+    event_data:
+      domain: music_assistant
+    trigger: event
+  conditions: []
+  actions:
+  - delay: 00:00:05
+  - action: script.radio_dashboard_zenders_dynamisch_laden
+  mode: single
+- id: '1786561459476'
+  alias: helper status hanglamp keuken bijwerken
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: light.hanglamp_keuken
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: light.hanglamp_keuken
+        state: 'on'
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.keuken_hanglamp_laatste_status
+    default:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.keuken_hanglamp_laatste_status
+- id: '1786982737864'
+  alias: helper status buitenlamp voordeur bijwerken
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: light.buitenlampen_voordeur_central_switch
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: light.buitenlampen_voordeur_central_switch
+        state: 'on'
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.buitenlampen_voordeur_laatste_status
+    default:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.buitenlampen_voordeur_laatste_status
+- id: buitenlamp_voordeur_persoon_detectie
+  alias: Buitenlamp voordeur - persoon gedetecteerd
+  description: Zet de buitenlamp na zonsondergang 30 seconden aan bij persoonsdetectie
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.voordeur_beweging
+      to: 'on'
+
+  conditions:
+    - condition: sun
+      after: sunset
+      enabled: true
+
+    - condition: state
+      entity_id: light.buitenlampen_voordeur_central_switch
+      state: 'off'
+
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.buitenlampen_voordeur_central_switch
+
+    - delay:
+        seconds: 30
+
+    - action: light.turn_off
+      target:
+        entity_id: light.buitenlampen_voordeur_central_switch
+
+  mode: restart

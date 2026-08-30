@@ -1,20 +1,81 @@
-site_name: Mijn Modelspoor Techniek
+site_name: Fred's Centrale Documentatie
+site_url: http://nas-modelspoor/documentatie/ # Pas dit aan naar je uiteindelijke NAS-URL
+
 theme:
   name: material
+  language: nl
   palette:
-    primary: blue-grey
-    accent: light-green
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue-grey
+      accent: light-green
+      toggle:
+        icon: material/brightness-7
+        name: Schakel naar donker modus
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue-grey
+      accent: light-green
+      toggle:
+        icon: material/brightness-4
+        name: Schakel naar licht modus
   features:
-    - navigation.tabs
-    - search.suggest
-
-nav:
-  - Home: index.md
-  - Wissels & Servo's:
-    - Servo Configuratie met DCC-EX: servo-configuratie.md
-  - Hulp bij Website:
-    - Hoe werkt MkDocs?: mkdocs-uitleg.md
+    - navigation.tabs # Zorgt voor hoofdtabbladen bovenin
+    - navigation.tabs.sticky # Menu blijft bovenin beeld bij scrollen
+    - navigation.indexes # Klikken op een tabblad opent direct een startpagina
+    - search.suggest # Slimme zoeksuggesties tijdens het typen
+    - search.highlight # Gevonden zoektermen worden geel gemarkeerd
 
 plugins:
   - search
-  - mkdocs-video
+  - glightbox
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Dashboard: index.md
+  - 3d Printen:
+      - Onshape: 3d-printen/onshape.md
+  - Home Assistant:
+      - Overzicht: home-assistant/index.md
+      - Configuratiebestand opslitsen: home-assistant/configuratiebestand-opsplitsen.md
+      - dashboard: home-assistant/dashboard.md
+      - automatiseringen: 
+        - Buitenlamp - automatisch in- en uitschakelen: home-assistant/automatiseringen/buitenlampen-aan-bij-beweging.md
+      - Apparaten:
+        - kaku - lamp centrale status: home-assistant/lampen/centrale-status.md
+        - kaku - lamp status: home-assistant/lampen/keuken-hanglamp.md
+      - Integraties:
+        - RFLink: home-assistant/rflink.md
+        - KaKu: home-assistant/kaku.md
+  - Modelspoorbaan:
+      - Overzicht & Status: modelspoor/index.md
+      - Handleidingen:
+          - Servo's & PCA9685: modelspoor/servo-configuratie.md
+  - Netwerk & IT:
+      - Overzicht: netwerk/index.md
+      - Apparatuur:
+          - Access points: netwerk/access-points.md
+          - IP-adressen: netwerk/ip-adressen.md
+          - Router Instellingen: netwerk/router-instellingen.md
+  - Camera Systemen:
+      - Overzicht: cameras/index.md
+      - Camera Overzicht: cameras/camera-overzicht.md
+      - Frigate:
+        - Frigate Setup: cameras/frigate/frigate-setup.md
+        - Configuratie:
+          - Frigate config.yml: cameras/frigate/frigate-config.md
+          - Container settings: cameras/frigate/frigate-container.md
+      - Surveillance Station: cameras/surveillance-station.md
+
+  - Documentatie Beheer:
+      - Overzicht: beheer/index.md
+      - Instructies:
+          - Hoe werkt MkDocs?: beheer/mkdocs-uitleg.md
+
+

@@ -1,0 +1,162 @@
+views:
+  - type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Nieuwe sectie
+          - type: vertical-stack
+            cards:
+              - type: markdown
+                content: |
+                  ## 🚪 Voordeur
+              - type: custom:webrtc-camera
+                entity: camera.voordeur_vloeiend
+                ui: true
+                muted: true
+              - type: grid
+                columns: 2
+                square: false
+                cards:
+                  - type: vertical-stack
+                    cards:
+                      - type: markdown
+                        content: |
+                          ## 📹 Buiten
+                      - type: custom:webrtc-camera
+                        entity: camera.camera_buiten_voordeur_hd_stream
+                        ui: true
+                        muted: true
+                      - type: tile
+                        entity: switch.camera_buiten_voordeur_privacy
+                        name: Privacy
+                        icon: mdi:shield-lock
+                      - type: horizontal-stack
+                        cards:
+                          - type: button
+                            icon: mdi:arrow-left
+                            name: Links
+                            tap_action:
+                              action: call-service
+                              service: button.press
+                              target:
+                                entity_id: button.camera_buiten_voordeur_move_left
+                          - type: button
+                            icon: mdi:arrow-up
+                            name: Omhoog
+                            tap_action:
+                              action: call-service
+                              service: button.press
+                              target:
+                                entity_id: button.camera_buiten_voordeur_move_up
+                          - type: button
+                            icon: mdi:arrow-down
+                            name: Omlaag
+                            tap_action:
+                              action: call-service
+                              service: button.press
+                              target:
+                                entity_id: button.camera_buiten_voordeur_move_down
+                          - type: button
+                            icon: mdi:arrow-right
+                            name: Rechts
+                            tap_action:
+                              action: call-service
+                              service: button.press
+                              target:
+                                entity_id: button.camera_buiten_voordeur_move_right
+                  - type: vertical-stack
+                    cards:
+                      - type: markdown
+                        content: |
+                          ## 📹 Woonkamer
+                      - type: custom:webrtc-camera
+                        entity: camera.camera_huiskamer_hd_stream
+                        ui: true
+                        muted: true
+                      - type: tile
+                        entity: switch.camera_huiskamer_privacy
+                        name: Privacy
+                        icon: mdi:shield-lock
+                      - type: horizontal-stack
+                        cards:
+                          - type: button
+                            icon: mdi:arrow-left
+                            name: Links
+                            tap_action:
+                              action: call-service
+                              service: button.press
+                              target:
+                                entity_id: button.camera_huiskamer_move_left
+                          - type: button
+                            icon: mdi:arrow-up
+                            name: Omhoog
+                            tap_action:
+                              action: call-service
+                              service: button.press
+                              target:
+                                entity_id: button.camera_huiskamer_move_up
+                          - type: button
+                            icon: mdi:arrow-down
+                            name: Omlaag
+                            tap_action:
+                              action: call-service
+                              service: button.press
+                              target:
+                                entity_id: button.camera_huiskamer_move_down
+                          - type: button
+                            icon: mdi:arrow-right
+                            name: Rechts
+                            tap_action:
+                              action: call-service
+                              service: button.press
+                              target:
+                                entity_id: button.camera_huiskamer_move_right
+              - type: markdown
+                content: |
+                  ## 📹 Keuken
+              - type: custom:webrtc-camera
+                entity: camera.camera_keuken_hd_stream
+                ui: true
+                muted: true
+              - type: tile
+                entity: switch.camera_keuken_privacy
+                name: Privacy
+                icon: mdi:shield-lock
+              - type: horizontal-stack
+                cards:
+                  - type: button
+                    icon: mdi:arrow-left
+                    name: Links
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.camera_keuken_move_left
+                  - type: button
+                    icon: mdi:arrow-up
+                    name: Omhoog
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.camera_keuken_move_up
+                  - type: button
+                    icon: mdi:arrow-down
+                    name: Omlaag
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.camera_keuken_move_down
+                  - type: button
+                    icon: mdi:arrow-right
+                    name: Rechts
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.camera_keuken_move_right
+            grid_options:
+              columns: full
+        column_span: 2

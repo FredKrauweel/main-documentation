@@ -1,0 +1,25 @@
+lampen:
+  ledstrip_keuken:
+    naam: "Ledstrip (keuken)"
+    ics2000: light.ledstrip_keuken_ics2000
+    rflink:
+      - light.newkaku_01651d56_c
+    dimbaar: true
+    helper: input_boolean.ledstrip_keuken_status
+
+  plafondlamp_keuken:
+    naam: "Plafondlamp (keuken)"
+    ics2000: light.plafondlamp_keuken_ics2000
+    rflink:
+      - light.newkaku_005ee400_2
+      - light.newkaku_01651d56_9
+    dimbaar: false
+    helper: input_boolean.plafondlamp_keuken_status
+  hanglamp_keuken:
+    naam: "Hanglamp (keuken)"
+    ics2000: light.hanglamp_keuken_ics2000
+    rflink:
+      - light.newkaku_005ee400_3
+      - light.newkaku_01651d56_b
+    dimbaar: true
+    helper: input_boolean.keuken_hanglamp_laatste_status

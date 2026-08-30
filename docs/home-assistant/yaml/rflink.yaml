@@ -1,0 +1,19 @@
+port: /dev/ttyUSB0
+wait_for_ack: false
+
+light:
+  automatic_add: true
+
+  devices:
+    newkaku_005ee400_3:
+      name: "Keuken hanglamp - RFLink"
+      aliases:
+        - newkaku_01651d56_b
+
+    newkaku_00d16b96_a:
+      name: "Buitenlampen (voordeur) - RFLink"
+      aliases:
+        - newkaku_0133136c_1
+
+sensor:
+  automatic_add: true

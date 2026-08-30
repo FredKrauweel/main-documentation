@@ -1,0 +1,52 @@
+radio_dashboard_starten:
+  alias: 'Radio Dashboard: Starten'
+  description: Start de radio stream synchroon op de officiële Google Home-groep
+  sequence:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ states(''media_player.mass_alle_speakers'') not in [''playing'',
+          ''idle'', ''on''] }}'
+      sequence:
+      - action: media_player.turn_on
+        target:
+          entity_id:
+          - media_player.speaker_woonkamer
+          - media_player.speaker_hal
+          - media_player.stereoset_keuken
+          - media_player.stereoset_kapschuur
+      - delay: '00:00:01.500'
+    default: []
+  - action: media_player.play_media
+    target:
+      entity_id: media_player.mass_alle_speakers
+    data:
+      media_content_id: '{{ states(''input_select.selectbox_radiozender'') }}'
+      media_content_type: radio
+      enqueue: play
+  mode: restart
+radio_dashboard_stoppen:
+  alias: 'Radio Dashboard: Stoppen'
+  description: Stopt de stream direct op de Google Home-groep
+  sequence:
+  - action: media_player.media_stop
+    target:
+      entity_id: media_player.mass_alle_speakers
+  mode: single
+radio_dashboard_zenders_dynamisch_laden:
+  alias: 'Radio Dashboard: Zenders Dynamisch Laden'
+  description: Haalt automatisch de favoriete radiozenders op uit Music Assistant
+  sequence:
+  - action: music_assistant.get_library
+    data:
+      media_type: radio
+      favorite: true
+      limit: 50
+      config_entry_id: 01KY058JA838A7NK8NSAN6531A
+    response_variable: ma_radios
+  - action: input_select.set_options
+    target:
+      entity_id: input_select.selectbox_radiozender
+    data:
+      options: '{{ ma_radios[''items''] | map(attribute=''name'') | list }}'
+  mode: single

@@ -21,13 +21,29 @@ ServoTurnout::create(101, 101, 250, 400, 3); // Poort 1 op eerste board (0x40)
 ServoTurnout::create(102, 102, 250, 400, 3);
 ```
 
-Upload deze configuratie via de EX-Installer naar de Arduino.
-
-De actuele setup wordt hier bewaard: [mySetup.h](../../../EX-installer/setup-bestanden/wisselcentrale-1/mySetup.h)
+De actuele setup staat op de nas in de map: `/Fred/modelspoor/EX-installer/setup-bestanden/wisselcentrale-1/mySetup.h`
 
 ---
 
-## 2. Koppelen in Rocrail
+## 2. Configuratiefile uploaden via EX-Installer
+
+Volg deze stappen om het `mySetup.h` bestand samen met de DCC-EX firmware naar de Arduino te schrijven:
+
+1. Sluit de Arduino via de USB-kabel aan op de computer.
+2. Open de **EX-Installer** applicatie.
+3. Selecteer het juiste type Arduino-board en de bijbehorende COM-poort.
+4. Kies voor de optie **EX-CommandStation** en selecteer de gewenste firmware-versie (bij voorkeur de stabiele 'Production' versie).
+5. Klik op de knop **Advanced Options** (Geavanceerde opties) in het installatiescherm.
+6. Zoek naar de optie voor een aangepast configuratiebestand (**Custom Setup File** of **mySetup.h**).
+7. Klik op **Browse** (Bladeren) en navigeer naar de map op de NAS:
+   `\Fred\modelspoor\EX-installer\setup-bestanden\wisselcentrale-1\`
+8. Selecteer het bestand `mySetup.h` en klik op openen.
+9. Klik nu op **Compile and Upload** (of **Install**) om de firmware inclusief jouw wisselconfiguratie naar de Arduino te flashen.
+10. Wacht tot de EX-Installer de melding geeft dat de upload succesvol is afgerond.
+
+---
+
+## 3. Koppelen in Rocrail
 
 Wanneer de Arduino is opgestart, kunnen de wissels in Rocrail worden aangemaakt.
 
@@ -39,9 +55,7 @@ Wanneer de Arduino is opgestart, kunnen de wissels in Rocrail worden aangemaakt.
 
 Het wissel kan nu basisbewegingen maken via de interface van Rocrail.
 
----
-
-## 3. Fijnafstelling via de Seriële Monitor
+## 4. Fijnafstelling via de Seriële Monitor
 
 ### Uitleg van het Servo Commando
 
@@ -95,7 +109,7 @@ Sla de waarden in het geheugen van de Arduino op met het commando `<E>`.
 
 ---
 
-## 4. Definitieve verwerking
+## 5. Definitieve verwerking
 
 De via de Seriële Monitor gevonden waarden zijn nu live opgeslagen, maar overschrijven bij een herstart van de Arduino. Om ze permanent te maken:
 
@@ -108,7 +122,7 @@ De via de Seriële Monitor gevonden waarden zijn nu live opgeslagen, maar oversc
 
 ---
 
-## 5. Video-instructie
+## 6. Video-instructie
 
 Bekijk de volledige stappen uit deze handleiding live terug in deze video:
 
