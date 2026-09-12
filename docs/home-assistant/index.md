@@ -10,7 +10,7 @@ Via Home Assistant kunnen verschillende apparaten en systemen vanuit één centr
 
 ## Huidige installatie
 
-Home Assistant draait als **Home Assistant OS** in een virtuele machine op een **Synology DS220+ NAS**.
+Home Assistant draait als **Home Assistant OS** in een virtuele machine op een **Synology DS220+ NAS** en is te bereiken via: http://192.168.1.210:8123/.
 
 De huidige softwareversies zijn:
 
